@@ -10,7 +10,7 @@ extern SoftwareSerial gpsSerial;
 // 函数声明
 void clearSerialBuffer();
 void sendCommand(String command, String description);
-String receiveResponse(unsigned long timeout);
+String receiveResponse(unsigned long timeout, String description);
 String sendATCommand(String command, String description = "", unsigned long timeout = 1000);
 
 #endif

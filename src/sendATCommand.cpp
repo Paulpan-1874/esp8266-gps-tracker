@@ -14,14 +14,14 @@ void sendCommand(String command, String description) {
 }
 
 // 接收并处理响应
-String receiveResponse(unsigned long timeout) {
+String receiveResponse(unsigned long timeout, String description) {
   String response = "";
   unsigned long startTime = millis();
   
   while (millis() - startTime < timeout) {
     if (gpsSerial.available()) {
       String line = gpsSerial.readStringUntil('\n');
-      Serial.println(line);
+      Serial.println("[" + description + "] " + line);
       response += line;
       response += "\n";
     }
@@ -34,5 +34,5 @@ String receiveResponse(unsigned long timeout) {
 String sendATCommand(String command, String description, unsigned long timeout) {
   clearSerialBuffer();
   sendCommand(command, description);
-  return receiveResponse(timeout);
+  return receiveResponse(timeout, description);
 }
