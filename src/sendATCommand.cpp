@@ -10,7 +10,7 @@ void clearSerialBuffer() {
 // 发送AT指令
 void sendCommand(String command, String description) {
   gpsSerial.println(command);
-  Serial.println("[" + command + "]" + description);
+  Serial.println("[" + description + "]" + command);
 }
 
 // 接收并处理响应
