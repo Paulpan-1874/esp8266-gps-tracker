@@ -11,6 +11,7 @@ void clearSerialBuffer() {
 void sendCommand(String command, String description) {
   gpsSerial.println(command);
   Serial.println("[" + description + "]" + command);
+  delay(1000);
 }
 
 // 接收并处理响应
