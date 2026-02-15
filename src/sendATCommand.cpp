@@ -22,12 +22,13 @@ String receiveResponse(unsigned long timeout, String description) {
   while (millis() - startTime < timeout) {
     if (gpsSerial.available()) {
       String line = gpsSerial.readStringUntil('\n');
-      Serial.println("[" + description + "] " + line);
+      Serial.println("[" + description + "]" + line);
       response += line;
       response += "\n";
     }
   }
   
+  Serial.println(); // 输出空行，分隔不同的响应
   return response;
 }
 
