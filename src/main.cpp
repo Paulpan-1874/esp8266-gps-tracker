@@ -2,8 +2,7 @@
 #include <SoftwareSerial.h>
 #include <sendATCommand.h>
 
-// 软串口定义：D2接收，D1发送
-SoftwareSerial gpsSerial(D2, D1); // RX, TX
+SoftwareSerial gpsSerial;
 
 void setup() {
   // 初始化硬件串口
@@ -12,16 +11,15 @@ void setup() {
     ; // 等待串口就绪
   }
   
-  // 初始化软串口（GPS模块）
-  gpsSerial.begin(115200);
+  // 初始化软串口（GPS模块）- 设置更大的缓冲区
+  gpsSerial.begin(115200, SWSERIAL_8N1, D2, D1, false, 256);
   while (!gpsSerial) {
     ; // 等待软串口就绪
   }
   
-  // 发送ATI指令
-  sendATCommand("ATI","测试ATI指令");
 }
 
 void loop() {
-  // 主循环
+  sendATCommand("ATI","测试ATI指令");
+  delay(1000);
 }
