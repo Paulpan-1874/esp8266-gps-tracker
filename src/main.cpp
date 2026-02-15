@@ -5,6 +5,9 @@
 SoftwareSerial gpsSerial;
 
 void setup() {
+  // 等待串口就绪
+  delay(3000);
+  
   // 初始化硬件串口
   Serial.begin(115200);
   while (!Serial) {
@@ -16,10 +19,18 @@ void setup() {
   while (!gpsSerial) {
     ; // 等待软串口就绪
   }
+
+  // 测试ATI指令
+  sendATCommand("ATI","测试ATI指令");
+  // 开启GPS模块
+  sendATCommand("AT+MGPSC=1","开启gps模块");
+  // 关闭NMEA输出
+  sendATCommand("AT+MGPSGET=0","关闭NMEA输出");
   
 }
 
 void loop() {
-  sendATCommand("ATI","测试ATI指令");
-  delay(1000);
+  // 获取定位信息
+  sendATCommand("AT+GPSST","获取定位信息");
+  delay(5000);
 }
