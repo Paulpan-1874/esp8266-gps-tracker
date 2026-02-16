@@ -32,5 +32,5 @@ void setup() {
 void loop() {
   // 获取定位信息
   sendATCommand("AT+GPSST","获取定位信息");
-  delay(5000);
+  delay(10000);
 }
