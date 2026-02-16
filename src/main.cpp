@@ -4,9 +4,11 @@
 
 SoftwareSerial gpsSerial;
 
+// ******************** 全局变量 ********************
+String imei = "";
 // ******************** 功能函数 ********************
 // 提取IMEI号
-void extractIMEI() {
+String extractIMEI() {
   String response = sendATCommand("ATI","获取IMEI");
 
   int imeiIndex = response.indexOf("IMEI: ");
@@ -28,21 +30,25 @@ void extractIMEI() {
       Serial.println();
     }
   }
+  return imei;
 }
+
+// 提取经纬度
+
 
 void setup() {
   Serial.begin(115200);
   gpsSerial.begin(115200, SWSERIAL_8N1, D2, D1, false, 256);
   
   // 等待串口就绪
-  delay(3000);
+  delay(10000);
   
   // 测试设备连接
   sendATCommand("AT","测试设备连接");
   // 获取设备信息
   sendATCommand("ATI","获取设备信息");
   // 获取IMEI号
-  extractIMEI();
+  imei = extractIMEI();
   // 打开gps模块
   sendATCommand("AT+MGPSC=1","开启gps模块",5000);
   // 关闭NMEA输出
