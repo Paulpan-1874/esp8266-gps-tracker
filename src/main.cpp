@@ -9,8 +9,8 @@ String imei = "";
 String location = "";
 
 // ******************** 功能函数 ********************
-// 提取IMEI号
-String extractIMEI() {
+// 获取IMEI号
+String getIMEI() {
   String response = sendATCommand("ATI","获取IMEI");
 
   int imeiIndex = response.indexOf("IMEI: ");
@@ -76,7 +76,7 @@ void setup() {
   // 获取设备信息
   sendATCommand("ATI","获取设备信息");
   // 获取IMEI号
-  imei = extractIMEI();
+  imei = getIMEI();
   // 打开gps模块
   sendATCommand("AT+MGPSC=1","开启gps模块",5000);
   // 关闭NMEA输出
