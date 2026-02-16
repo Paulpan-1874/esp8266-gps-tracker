@@ -46,8 +46,14 @@ void setup() {
     ; // 等待软串口就绪
   }
 
-  // 测试ATI指令
-  sendATCommand("ATI","测试ATI指令");
+  // 测试设备连接
+  sendATCommand("AT","测试设备连接");
+  // 获取设备信息
+  sendATCommand("ATI","获取设备信息");
+  // 获取IMEI号
+  extractIMEI();
+  // 先关闭GPS模块
+  sendATCommand("AT+MGPSC=0","关闭gps模块",10000);
   // 开启GPS模块
   sendATCommand("AT+MGPSC=1","开启gps模块",10000);
   // 关闭NMEA输出
