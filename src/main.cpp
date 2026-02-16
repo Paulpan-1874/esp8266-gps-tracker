@@ -34,28 +34,19 @@ void extractIMEI() {
 }
 
 void setup() {
+  Serial.begin(115200);
+  gpsSerial.begin(115200, SWSERIAL_8N1, D2, D1, false, 256);
+  
+  // 等待串口就绪
+  delay(3000);
+
   if (isFirstBoot) {
     Serial.println("[首次启动] 设备首次启动");
     isFirstBoot = false;
   }else{
     Serial.println("[唤醒] 设备唤醒");
   }
-
-  // 等待串口就绪
-  delay(3000);
   
-  // 初始化硬件串口
-  Serial.begin(115200);
-  while (!Serial) {
-    ; // 等待串口就绪
-  }
-  
-  // 初始化软串口（GPS模块）- 设置更大的缓冲区
-  gpsSerial.begin(115200, SWSERIAL_8N1, D2, D1, false, 256);
-  while (!gpsSerial) {
-    ; // 等待软串口就绪
-  }
-
   // 测试设备连接
   sendATCommand("AT","测试设备连接");
   // 获取设备信息
@@ -68,7 +59,6 @@ void setup() {
   sendATCommand("AT+MGPSC=1","开启gps模块",10000);
   // 关闭NMEA输出
   sendATCommand("AT+MGPSGET=0","关闭NMEA输出");
-  
 }
 
 void loop() {
