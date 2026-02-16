@@ -1,5 +1,13 @@
 #include "sendATCommand.h"
 
+// 获取格式化的时间字符串（秒.毫秒）
+String getTimestamp() {
+  unsigned long currentTime = millis();
+  unsigned long seconds = currentTime / 1000;
+  unsigned long milliseconds = currentTime % 1000;
+  return "[" + String(seconds) + "." + String(milliseconds) + "]";
+}
+
 // 清空串口接收缓冲区
 void clearSerialBuffer() {
   while (gpsSerial.available()) {
@@ -22,7 +30,7 @@ String receiveResponse(unsigned long timeout, String description) {
   while (millis() - startTime < timeout) {
     if (gpsSerial.available()) {
       String line = gpsSerial.readStringUntil('\n');
-      Serial.println("[" + description + "]" + line);
+      Serial.println(getTimestamp() + "[" + description + "]" + line);
       response += line;
       response += "\n";
     }
