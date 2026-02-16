@@ -4,9 +4,6 @@
 
 SoftwareSerial gpsSerial;
 
-// 全局变量
-bool isFirstBoot = true;
-
 // ******************** 功能函数 ********************
 // 提取IMEI号
 void extractIMEI() {
@@ -39,13 +36,6 @@ void setup() {
   
   // 等待串口就绪
   delay(3000);
-
-  if (isFirstBoot) {
-    Serial.println("[首次启动] 设备首次启动");
-    isFirstBoot = false;
-  }else{
-    Serial.println("[唤醒] 设备唤醒");
-  }
   
   // 测试设备连接
   sendATCommand("AT","测试设备连接");
@@ -53,18 +43,16 @@ void setup() {
   sendATCommand("ATI","获取设备信息");
   // 获取IMEI号
   extractIMEI();
-  // 先关闭GPS模块
-  sendATCommand("AT+MGPSC=0","关闭gps模块",5000);
-  // 开启GPS模块
+  // 打开gps模块
   sendATCommand("AT+MGPSC=1","开启gps模块",5000);
   // 关闭NMEA输出
   sendATCommand("AT+MGPSGET=0","关闭NMEA输出");
   // 模块休眠
-  sendATCommand("AT+SYSSLEEP=1","模块自动休眠模式");
+  // sendATCommand("AT+SYSSLEEP=1","模块自动休眠模式");
 }
 
 void loop() {
   // 获取定位信息
-  sendATCommand("AT+GPSST","获取定位信息");
-  delay(10000);
+  sendATCommand("AT+GPSST","获取定位信息",5000);
+  delay(30000);
 }
