@@ -18,7 +18,7 @@ void clearSerialBuffer() {
 // 发送AT指令
 void sendCommand(String command, String description) {
   gpsSerial.println(command);
-  Serial.println("[" + description + "]" + command);
+  Serial.println(getTimestamp() + "[" + description + "]" + command);
   delay(1000);
 }
 
@@ -30,7 +30,7 @@ String receiveResponse(unsigned long timeout, String description) {
   while (millis() - startTime < timeout) {
     if (gpsSerial.available()) {
       String line = gpsSerial.readStringUntil('\n');
-      Serial.println(getTimestamp() + "[" + description + "]" + line);
+      Serial.println("[" + description + "]" + line);
       response += line;
       response += "\n";
     }
