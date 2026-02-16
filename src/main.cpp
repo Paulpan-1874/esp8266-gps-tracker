@@ -48,7 +48,7 @@ String getLocation() {
     } else {
       location = locationLine.substring(8);
     } 
-    location.trim();
+    
     if (location.length() > 0) {
       Serial.println("[定位成功✅]" + location);
       Serial.println();
