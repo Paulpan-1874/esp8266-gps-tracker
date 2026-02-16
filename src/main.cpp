@@ -4,6 +4,32 @@
 
 SoftwareSerial gpsSerial;
 
+// ******************** 功能函数 ********************
+// 提取IMEI号
+void extractIMEI() {
+  String response = sendATCommand("ATI","获取IMEI");
+
+  int imeiIndex = response.indexOf("IMEI: ");
+  if (imeiIndex != -1) {
+    String imeiLine = response.substring(imeiIndex);
+    int endIndex = imeiLine.indexOf('\n');
+    String imei;
+    if (endIndex != -1) {
+      imei = imeiLine.substring(6, endIndex);
+    } else {
+      imei = imeiLine.substring(6);
+    }
+    imei.trim();
+    if (imei.length() > 0) {
+      Serial.println("[成功✅]" + imei);
+      Serial.println();
+    } else {
+      Serial.println("[失败❌] 未提取到IMEI号");
+      Serial.println();
+    }
+  }
+}
+
 void setup() {
   // 等待串口就绪
   delay(3000);
