@@ -6,6 +6,8 @@ SoftwareSerial gpsSerial;
 
 // ******************** 全局变量 ********************
 String imei = "";
+String location = "";
+
 // ******************** 功能函数 ********************
 // 提取IMEI号
 String extractIMEI() {
@@ -33,8 +35,34 @@ String extractIMEI() {
   return imei;
 }
 
-// 提取经纬度
-
+// 获取经纬度
+String getLocation() {
+  String response = sendATCommand("AT+GPSST","获取定位信息",5000);
+  int locationIndex = response.indexOf("+GPSST: ");
+  if (locationIndex != -1) {
+    Serial.println("输出1");
+    String locationLine = response.substring(locationIndex);
+    int endIndex = locationLine.indexOf("\n");
+    String location;
+    if(endIndex != -1) {
+      Serial.println("输出2");
+      location = locationLine.substring(8, endIndex);
+    } else {
+      Serial.println("输出3");
+      location = locationLine.substring(8);
+    } 
+    location.trim();
+    Serial.println(location);
+    if (location.length() > 0) {
+      Serial.println("[提取成功✅]" + location);
+      Serial.println();
+    } else {
+      Serial.println("[提取失败❌] 未提取到定位信息");
+      Serial.println();
+    }
+  }
+  return location;
+}
 
 void setup() {
   Serial.begin(115200);
@@ -59,6 +87,7 @@ void setup() {
 
 void loop() {
   // 获取定位信息
-  sendATCommand("AT+GPSST","获取定位信息",5000);
+  location = getLocation();
+  
   delay(30000);
 }
