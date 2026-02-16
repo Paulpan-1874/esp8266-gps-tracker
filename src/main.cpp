@@ -23,7 +23,7 @@ void setup() {
   // 测试ATI指令
   sendATCommand("ATI","测试ATI指令");
   // 开启GPS模块
-  sendATCommand("AT+MGPSC=1","开启gps模块");
+  sendATCommand("AT+MGPSC=1","开启gps模块",10000);
   // 关闭NMEA输出
   sendATCommand("AT+MGPSGET=0","关闭NMEA输出");
   
