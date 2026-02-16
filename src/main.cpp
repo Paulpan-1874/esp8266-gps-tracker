@@ -4,6 +4,9 @@
 
 SoftwareSerial gpsSerial;
 
+// 全局变量
+bool isFirstBoot = true;
+
 // ******************** 功能函数 ********************
 // 提取IMEI号
 void extractIMEI() {
@@ -31,6 +34,13 @@ void extractIMEI() {
 }
 
 void setup() {
+  if (isFirstBoot) {
+    Serial.println("[首次启动] 设备首次启动");
+    isFirstBoot = false;
+  }else{
+    Serial.println("[唤醒] 设备唤醒");
+  }
+
   // 等待串口就绪
   delay(3000);
   
