@@ -59,10 +59,12 @@ void setup() {
   sendATCommand("AT+MGPSC=1","开启gps模块",10000);
   // 关闭NMEA输出
   sendATCommand("AT+MGPSGET=0","关闭NMEA输出");
+  // 模块休眠
+  sendATCommand("AT+SYSSLEEP=1","模块自动休眠模式");
 }
 
 void loop() {
   // 获取定位信息
   sendATCommand("AT+GPSST","获取定位信息");
-  delay(10000);
+  delay(30000);
 }
