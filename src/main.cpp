@@ -54,9 +54,9 @@ void setup() {
   // 获取IMEI号
   extractIMEI();
   // 先关闭GPS模块
-  sendATCommand("AT+MGPSC=0","关闭gps模块",10000);
+  sendATCommand("AT+MGPSC=0","关闭gps模块",5000);
   // 开启GPS模块
-  sendATCommand("AT+MGPSC=1","开启gps模块",10000);
+  sendATCommand("AT+MGPSC=1","开启gps模块",5000);
   // 关闭NMEA输出
   sendATCommand("AT+MGPSGET=0","关闭NMEA输出");
   // 模块休眠
@@ -66,5 +66,5 @@ void setup() {
 void loop() {
   // 获取定位信息
   sendATCommand("AT+GPSST","获取定位信息");
-  delay(30000);
+  delay(10000);
 }
